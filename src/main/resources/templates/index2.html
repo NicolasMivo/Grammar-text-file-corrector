@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>File Content</title>
+    </head>
+    
+	<body>
+        <a th:href="@{/}">back</a>
+        <h3>File Content Viewer</h3>
+        
+        <!-- Display success/error messages -->
+        <div th:if="${uploadSuccess}" style="color: green;">
+            ✓ File uploaded successfully!
+        </div>
+       
+		 <div th:if="${error}" style="color: red;">
+            ✗ Error: <span th:text="${error}"></span>
+        </div>
+        
+        <!-- Display file info and content -->
+        <div th:if="${fileName}">
+            <h4>File Name: <span th:text="${fileName}"></span></h4>
+        </div>
+        
+		
+		      
+			   
+			   <div th:if="${filecontent}">
+				<h4>File Content:</h4>
+
+				<p style="background: #f5f5f5; padding: 15px; border: 1px solid #ddd; border-radius: 4px;" th:text="${filecontent}"></p>
+			 </div> 
+			 
+
+			   <div th:unless="${filecontent}">
+			       <p style="color: orange;">No file content to display</p>
+			   </div>
+			   
+			  
+						 
+						 <div th:if="${GrammarFound}">
+							<h4>Grammar correction:</h4>
+
+ <p style="background: #f5f5f5; padding: 15px; border: 1px solid #ddd; border-radius: 4px;"
+						 						 th:text="${GrammarIssue}">
+						 							
+						 						</p>
+												<br>
+												<br>
+						
+					<form th:action="@{/download}" method="post">
+			<input type="hidden" name="grammarText" th:value="${GrammarIssue}" />
+					<button type="submit"> download gramar correction</button>
+					</form>							
+												
+						 		   			 </div> 			 
+			   
+		
+		<br>
+
+        <a th:href="@{/}">Upload another file</a>
+    </body>
+</html>
